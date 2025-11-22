@@ -86,7 +86,7 @@
                 <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">HKDSE 3-Column Cash Book Practice</h2>
                 
                 <p class="text-gray-700 mb-6">
-                    Enter the **amounts** in the relevant columns on the Debit (Receipt) and Credit (Payment) sides. Only enter the amounts that go into the Cash Book (Cash, Bank, Discount Allowed/Received).
+                    Enter the **accounts and amounts** in the relevant columns on the Debit (Receipt) and Credit (Payment) sides.
                 </p>
 
                 <div class="bg-blue-100 p-6 rounded-xl shadow-inner space-y-4">
@@ -95,45 +95,71 @@
                         Click 'Next Transaction' to start.
                     </p>
 
-                    <!-- Input Grid for Cash Book Row -->
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full bg-white border border-gray-300 rounded-lg text-sm">
-                            <thead>
-                                <tr class="bg-blue-200 font-bold text-gray-700">
-                                    <th class="px-2 py-2 text-center border-r" colspan="2">Debit (Receipts)</th>
-                                    <th class="px-2 py-2 text-center" colspan="2">Credit (Payments)</th>
-                                </tr>
-                                <tr class="bg-blue-50 font-medium text-gray-600">
-                                    <th class="px-2 py-2 border-r">Discount Allowed (Dr)</th>
-                                    <th class="px-2 py-2 border-r">Cash/Bank (Dr)</th>
-                                    <th class="px-2 py-2 border-r">Discount Received (Cr)</th>
-                                    <th class="px-2 py-2">Cash/Bank (Cr)</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr class="border-t">
-                                    <td class="p-1 border-r">
-                                        <input type="number" id="cb-dr-disc-amt" class="amount-input" placeholder="0" min="0">
-                                    </td>
-                                    <td class="p-1 border-r">
-                                        <input type="number" id="cb-dr-cashbank-amt" class="amount-input" placeholder="0" min="0">
-                                    </td>
-                                    <td class="p-1 border-r">
-                                        <input type="number" id="cb-cr-disc-amt" class="amount-input" placeholder="0" min="0">
-                                    </td>
-                                    <td class="p-1">
-                                        <input type="number" id="cb-cr-cashbank-amt" class="amount-input" placeholder="0" min="0">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                    <!-- Input Grid for Cash Book Row (Split Debit/Credit) -->
+                    <div class="flex flex-col lg:flex-row gap-4">
+                        <!-- Debit Side (Receipts) -->
+                        <div class="flex-1 p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-3 shadow-md">
+                            <h4 class="text-lg font-bold text-blue-800">Debit Side (Receipts)</h4>
+
+                            <!-- Details (Account to be Credited) -->
+                            <label for="cb-dr-details" class="block text-sm font-medium text-gray-600">Details (Account to be Credited):</label>
+                            <input type="text" id="cb-dr-details" class="input-box" placeholder="e.g., Sales, Bank (for contra)">
+                            
+                            <!-- Contra Checkbox -->
+                            <div class="flex items-center space-x-2">
+                                <input type="checkbox" id="cb-dr-contra" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                                <label for="cb-dr-contra" class="font-medium text-gray-600">Contra Entry (C)?</label>
+                            </div>
+
+                            <!-- Amount Inputs -->
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label class="block text-xs text-gray-500 mb-1">Disc. Allowed ($)</label>
+                                    <input type="number" id="cb-dr-disc-amt" class="amount-input text-sm" placeholder="0" min="0">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-gray-500 mb-1">Cash ($)</label>
+                                    <input type="number" id="cb-dr-cash-amt" class="amount-input text-sm" placeholder="0" min="0">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-gray-500 mb-1">Bank ($)</label>
+                                    <input type="number" id="cb-dr-bank-amt" class="amount-input text-sm" placeholder="0" min="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Credit Side (Payments) -->
+                        <div class="flex-1 p-4 rounded-xl bg-red-50 border border-red-200 space-y-3 shadow-md">
+                            <h4 class="text-lg font-bold text-red-800">Credit Side (Payments)</h4>
+                            
+                            <!-- Details (Account to be Debited) -->
+                            <label for="cb-cr-details" class="block text-sm font-medium text-gray-600">Details (Account to be Debited):</label>
+                            <input type="text" id="cb-cr-details" class="input-box" placeholder="e.g., Purchases, Cash (for contra)">
+
+                            <!-- Contra Checkbox -->
+                            <div class="flex items-center space-x-2">
+                                <input type="checkbox" id="cb-cr-contra" class="w-5 h-5 text-red-600 border-gray-300 rounded focus:ring-red-500">
+                                <label for="cb-cr-contra" class="font-medium text-gray-600">Contra Entry (C)?</label>
+                            </div>
+
+                            <!-- Amount Inputs -->
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label class="block text-xs text-gray-500 mb-1">Disc. Received ($)</label>
+                                    <input type="number" id="cb-cr-disc-amt" class="amount-input text-sm" placeholder="0" min="0">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-gray-500 mb-1">Cash ($)</label>
+                                    <input type="number" id="cb-cr-cash-amt" class="amount-input text-sm" placeholder="0" min="0">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-gray-500 mb-1">Bank ($)</label>
+                                    <input type="number" id="cb-cr-bank-amt" class="amount-input text-sm" placeholder="0" min="0">
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     
-                    <div class="flex items-center justify-center space-x-4 bg-white p-3 rounded-lg border">
-                        <label for="cb-contra" class="font-medium text-gray-600">Is this a Contra Entry (C)?</label>
-                        <input type="checkbox" id="cb-contra" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
-                    </div>
-
                     <div id="cb-feedback" class="p-3 mt-4 rounded-lg font-semibold hidden"></div>
 
                     <button id="cb-check-btn" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
@@ -324,7 +350,8 @@
             
             // --- Utility Functions ---
             function normalizeText(text) {
-                // Highly flexible normalization for accounts: lower case, remove spaces and common punctuation (not just non-alpha)
+                // Highly flexible normalization for accounts: lower case, remove spaces and common punctuation
+                // This ensures "Rent Expense" or "Rent Account" can still be matched to the expected "rent".
                 return text.toLowerCase().trim().replace(/[\s\W_]+/g, ''); 
             }
             
@@ -343,11 +370,21 @@
 
             const cbQNumber = document.getElementById('cb-q-number');
             const cbQuestionText = document.getElementById('cb-question-text');
+            
+            // Debit Side Inputs
             const cbDrDiscAmt = document.getElementById('cb-dr-disc-amt');
-            const cbDrCashBankAmt = document.getElementById('cb-dr-cashbank-amt');
+            const cbDrCashAmt = document.getElementById('cb-dr-cash-amt');
+            const cbDrBankAmt = document.getElementById('cb-dr-bank-amt');
+            const cbDrDetails = document.getElementById('cb-dr-details');
+            const cbDrContra = document.getElementById('cb-dr-contra');
+
+            // Credit Side Inputs
             const cbCrDiscAmt = document.getElementById('cb-cr-disc-amt');
-            const cbCrCashBankAmt = document.getElementById('cb-cr-cashbank-amt');
-            const cbContra = document.getElementById('cb-contra');
+            const cbCrCashAmt = document.getElementById('cb-cr-cash-amt');
+            const cbCrBankAmt = document.getElementById('cb-cr-bank-amt');
+            const cbCrDetails = document.getElementById('cb-cr-details');
+            const cbCrContra = document.getElementById('cb-cr-contra');
+            
             const cbFeedback = document.getElementById('cb-feedback');
             const cbCheckBtn = document.getElementById('cb-check-btn');
             const cbNextBtn = document.getElementById('cb-next-btn');
@@ -361,11 +398,14 @@
                     const discount = getRandomInt(10, 500);
                     const totalDebt = cash + discount;
                     const type = Math.random() < 0.5 ? 'cheque' : 'cash';
-                    const colName = type === 'cheque' ? 'Bank' : 'Cash';
+                    
                     return {
                         text: `Received a ${type} of $${cash} from Debtor A in full settlement of a debt of $${totalDebt}.`,
-                        correct: { drDisc: discount, drCB: cash, crDisc: 0, crCB: 0, isContra: false, col: colName },
-                        explanation: `The entry is: Dr ${colName} $${cash} (Amount Received) and Dr Discount Allowed $${discount} (Loss). Cr Debtor A (Outside CB).`
+                        correct: {
+                            drDisc: discount, drCash: type === 'cash' ? cash : 0, drBank: type === 'cheque' ? cash : 0, drDetails: ['debtor', 'accountreceivable'], drContra: false,
+                            crDisc: 0, crCash: 0, crBank: 0, crDetails: [''], crContra: false
+                        },
+                        explanation: `This is a receipt: Dr Discount Allowed $${discount} and Dr ${type === 'cheque' ? 'Bank' : 'Cash'} $${cash}. The account credited is 'Debtor' (or Accounts Receivable).`
                     };
                 },
                 // 2. Payment with Discount Received (Creditor paid)
@@ -374,11 +414,14 @@
                     const discount = getRandomInt(10, 500);
                     const totalDebt = amountPaid + discount;
                     const type = Math.random() < 0.5 ? 'cheque' : 'cash';
-                    const colName = type === 'cheque' ? 'Bank' : 'Cash';
+                    
                     return {
                         text: `Paid Creditor B $${amountPaid} by ${type} in full settlement of a debt of $${totalDebt}.`,
-                        correct: { drDisc: 0, drCB: 0, crDisc: discount, crCB: amountPaid, isContra: false, col: colName },
-                        explanation: `The entry is: Cr ${colName} $${amountPaid} (Amount Paid) and Cr Discount Received $${discount} (Gain). Dr Creditor B (Outside CB).`
+                        correct: {
+                            drDisc: 0, drCash: 0, drBank: 0, drDetails: [''], drContra: false,
+                            crDisc: discount, crCash: type === 'cash' ? amountPaid : 0, crBank: type === 'cheque' ? amountPaid : 0, crDetails: ['creditor', 'accountspayable'], crContra: false
+                        },
+                        explanation: `This is a payment: Cr Discount Received $${discount} and Cr ${type === 'cheque' ? 'Bank' : 'Cash'} $${amountPaid}. The account debited is 'Creditor' (or Accounts Payable).`
                     };
                 },
                 // 3. Contra Entry (Deposit)
@@ -386,8 +429,11 @@
                     const amount = getRandomInt(2000, 15000);
                     return {
                         text: `Deposited $${amount} cash on hand into the bank.`,
-                        correct: { drDisc: 0, drCB: amount, crDisc: 0, crCB: amount, isContra: true, col: 'Both (Cash/Bank)' },
-                        explanation: `Dr Bank $${amount}, Cr Cash $${amount}. Contra entry 'C' in Folio column on both sides.`
+                        correct: {
+                            drDisc: 0, drCash: 0, drBank: amount, drDetails: ['cash', 'c'], drContra: true,
+                            crDisc: 0, crCash: amount, crBank: 0, crDetails: ['bank', 'c'], crContra: true
+                        },
+                        explanation: `The entry is Dr Bank, Cr Cash. Both sides should be marked 'C' (Contra) and the amount is $${amount}.`
                     };
                 },
                 // 4. Contra Entry (Withdrawal for Office Use)
@@ -395,8 +441,11 @@
                     const amount = getRandomInt(500, 4000);
                     return {
                         text: `Withdrew $${amount} from the bank for office use.`,
-                        correct: { drDisc: 0, drCB: amount, crDisc: 0, crCB: amount, isContra: true, col: 'Both (Cash/Bank)' },
-                        explanation: `Dr Cash $${amount}, Cr Bank $${amount}. Contra entry 'C' in Folio column on both sides.`
+                        correct: {
+                            drDisc: 0, drCash: amount, drBank: 0, drDetails: ['bank', 'c'], drContra: true,
+                            crDisc: 0, crCash: 0, crBank: amount, crDetails: ['cash', 'c'], crContra: true
+                        },
+                        explanation: `The entry is Dr Cash, Cr Bank. Both sides should be marked 'C' (Contra) and the amount is $${amount}.`
                     };
                 },
                 // 5. Cash Purchase / Sale (No Discount)
@@ -404,29 +453,40 @@
                     const amount = getRandomInt(1000, 8000);
                     const isSale = Math.random() < 0.5;
                     const type = Math.random() < 0.5 ? 'cheque' : 'cash';
-                    const colName = type === 'cheque' ? 'Bank' : 'Cash';
+                    
                     if (isSale) {
                         return {
                             text: `Made sales and received $${amount} by ${type}.`,
-                            correct: { drDisc: 0, drCB: amount, crDisc: 0, crCB: 0, isContra: false, col: colName },
-                            explanation: `Dr ${colName} $${amount}. Cr Sales (Outside CB).`
+                            correct: {
+                                drDisc: 0, drCash: type === 'cash' ? amount : 0, drBank: type === 'cheque' ? amount : 0, drDetails: ['sales'], drContra: false,
+                                crDisc: 0, crCash: 0, crBank: 0, crDetails: [''], crContra: false
+                            },
+                            explanation: `Receipt from sales: Dr ${type === 'cheque' ? 'Bank' : 'Cash'} $${amount}. Cr Sales.`
                         };
                     } else {
                         return {
                             text: `Paid $${amount} by ${type} for purchases of goods.`,
-                            correct: { drDisc: 0, drCB: 0, crDisc: 0, crCB: amount, isContra: false, col: colName },
-                            explanation: `Cr ${colName} $${amount}. Dr Purchases (Outside CB).`
+                            correct: {
+                                drDisc: 0, drCash: 0, drBank: 0, drDetails: [''], drContra: false,
+                                crDisc: 0, crCash: type === 'cash' ? amount : 0, crBank: type === 'cheque' ? amount : 0, crDetails: ['purchases'], crContra: false
+                            },
+                            explanation: `Payment for purchases: Cr ${type === 'cheque' ? 'Bank' : 'Cash'} $${amount}. Dr Purchases.`
                         };
                     }
                 },
-                // 6. Expense Paid by Cheque
+                // 6. Expense Paid by Cheque (Simplified Accounts: no 'Expense' or 'Account' suffix)
                 () => {
                     const amount = getRandomInt(100, 2000);
                     const expense = Math.random() < 0.5 ? 'Rent' : 'Wages';
                     return {
                         text: `Paid ${expense} $${amount} by cheque.`,
-                        correct: { drDisc: 0, drCB: 0, crDisc: 0, crCB: amount, isContra: false, col: 'Bank' },
-                        explanation: `Cr Bank $${amount}. Dr ${expense} Expense (Outside CB).`
+                        correct: {
+                            drDisc: 0, drCash: 0, drBank: 0, drDetails: [''], drContra: false,
+                            // Expected answer is just the simplified name (e.g., 'rent' or 'wages')
+                            crDisc: 0, crCash: 0, crBank: amount, crDetails: [normalizeText(expense)], 
+                            crContra: false
+                        },
+                        explanation: `Payment of expense: Cr Bank $${amount}. Dr ${expense}.` // Simplified explanation
                     };
                 }
             ];
@@ -441,14 +501,13 @@
                 cbCheckBtn.classList.remove('hidden');
                 cbNextBtn.classList.add('hidden');
                 
-                // Reset inputs
-                cbDrDiscAmt.value = "";
-                cbDrCashBankAmt.value = "";
-                cbCrDiscAmt.value = "";
-                cbCrCashBankAmt.value = "";
-                cbContra.checked = false;
-
-                [cbDrDiscAmt, cbDrCashBankAmt, cbCrDiscAmt, cbCrCashBankAmt, cbContra].forEach(el => el.disabled = false);
+                // Reset and enable all inputs
+                [cbDrDiscAmt, cbDrCashAmt, cbDrBankAmt, cbCrDiscAmt, cbCrCashAmt, cbCrBankAmt].forEach(el => el.value = "");
+                [cbDrDetails, cbCrDetails].forEach(el => el.value = "");
+                [cbDrContra, cbCrContra].forEach(el => el.checked = false);
+                
+                const allInputs = [cbDrDiscAmt, cbDrCashAmt, cbDrBankAmt, cbDrDetails, cbDrContra, cbCrDiscAmt, cbCrCashAmt, cbCrBankAmt, cbCrDetails, cbCrContra];
+                allInputs.forEach(el => el.disabled = false);
             }
 
             function checkCashBookAnswer() {
@@ -456,36 +515,97 @@
 
                 const q = currentCBQuestion;
                 
+                // Read user input for amounts and checks
                 const userDrDisc = parseFloat(cbDrDiscAmt.value) || 0;
-                const userDrCB = parseFloat(cbDrCashBankAmt.value) || 0;
+                const userDrCash = parseFloat(cbDrCashAmt.value) || 0;
+                const userDrBank = parseFloat(cbDrBankAmt.value) || 0;
                 const userCrDisc = parseFloat(cbCrDiscAmt.value) || 0;
-                const userCrCB = parseFloat(cbCrCashBankAmt.value) || 0;
-                const userContra = cbContra.checked;
-                
-                const isCorrect = (
+                const userCrCash = parseFloat(cbCrCashAmt.value) || 0;
+                const userCrBank = parseFloat(cbCrBankAmt.value) || 0;
+                const userDrContra = cbDrContra.checked;
+                const userCrContra = cbCrContra.checked;
+
+                // Read and normalize user input for details (accounts)
+                const userDrDetails = normalizeText(cbDrDetails.value);
+                const userCrDetails = normalizeText(cbCrDetails.value);
+
+                // --- 1. AMOUNT and CONTRA MATCH ---
+                const amountMatch = (
                     Math.abs(userDrDisc - q.correct.drDisc) < 0.01 &&
-                    Math.abs(userDrCB - q.correct.drCB) < 0.01 &&
+                    Math.abs(userDrCash - q.correct.drCash) < 0.01 &&
+                    Math.abs(userDrBank - q.correct.drBank) < 0.01 &&
                     Math.abs(userCrDisc - q.correct.crDisc) < 0.01 &&
-                    Math.abs(userCrCB - q.correct.crCB) < 0.01 &&
-                    userContra === q.correct.isContra
+                    Math.abs(userCrCash - q.correct.crCash) < 0.01 &&
+                    Math.abs(userCrBank - q.correct.crBank) < 0.01 &&
+                    userDrContra === q.correct.drContra &&
+                    userCrContra === q.correct.crContra
                 );
 
-                [cbDrDiscAmt, cbDrCashBankAmt, cbCrDiscAmt, cbCrCashBankAmt, cbContra].forEach(el => el.disabled = true);
+                // --- 2. DETAILS (ACCOUNT) MATCH ---
+                let detailsMatch = false;
+                
+                // Function to check if user input matches any correct/acceptable account
+                const checkDetails = (userInput, correctOptions) => correctOptions.some(acc => normalizeText(acc) === userInput);
+
+                // Check based on which side the entry primarily occurs
+                if (q.correct.drContra && q.correct.crContra) {
+                    // Contra Entry: Both Dr and Cr details must match the correct contra accounts
+                    detailsMatch = checkDetails(userDrDetails, q.correct.drDetails) && checkDetails(userCrDetails, q.correct.crDetails);
+                } else if (q.correct.drCash > 0 || q.correct.drBank > 0 || q.correct.drDisc > 0) {
+                    // Receipt Entry: Dr Details must match, Cr Details must be empty or 'nil'
+                    detailsMatch = checkDetails(userDrDetails, q.correct.drDetails) && (userCrDetails === '' || userCrDetails === 'nil' || userCrDetails === 'na');
+                } else if (q.correct.crCash > 0 || q.correct.crBank > 0 || q.correct.crDisc > 0) {
+                    // Payment Entry: Cr Details must match, Dr Details must be empty or 'nil'
+                    detailsMatch = checkDetails(userCrDetails, q.correct.crDetails) && (userDrDetails === '' || userDrDetails === 'nil' || userDrDetails === 'na');
+                } else {
+                    // Should not happen, but check for complete emptiness
+                    detailsMatch = userDrDetails === '' && userCrDetails === '' && amountMatch; 
+                }
+
+                const isCorrect = amountMatch && detailsMatch;
+
+                // Disable inputs and show feedback
+                const allInputs = [cbDrDiscAmt, cbDrCashAmt, cbDrBankAmt, cbDrDetails, cbDrContra, cbCrDiscAmt, cbCrCashAmt, cbCrBankAmt, cbCrDetails, cbCrContra];
+                allInputs.forEach(el => el.disabled = true);
+                
                 cbCheckBtn.classList.add('hidden');
                 cbNextBtn.classList.remove('hidden');
                 cbFeedback.classList.remove('hidden');
 
                 if (isCorrect) {
                     cbFeedback.className = 'p-3 mt-4 rounded-lg font-semibold bg-green-200 correct-answer';
-                    cbFeedback.innerHTML = "✅ **Correct!** Excellent job on the double-entry and amounts.";
+                    cbFeedback.innerHTML = "✅ **Correct!** Excellent job on the double-entry, accounts, and amounts.";
                 } else {
+                    let correctDrDetails = q.correct.drDetails.filter(d => d !== 'c' && d !== '').join(' / ');
+                    let correctCrDetails = q.correct.crDetails.filter(d => d !== 'c' && d !== '').join(' / ');
+
+                    // If it's a non-contra receipt, only Dr side has details
+                    if (q.correct.drCash > 0 || q.correct.drBank > 0 || q.correct.drDisc > 0) {
+                         correctCrDetails = 'N/A';
+                    }
+                    // If it's a non-contra payment, only Cr side has details
+                    if (q.correct.crCash > 0 || q.correct.crBank > 0 || q.correct.crDisc > 0) {
+                        correctDrDetails = 'N/A';
+                    }
+
+                    // Special case for Contra:
+                    if (q.correct.drContra && q.correct.crContra) {
+                        correctDrDetails = 'Cash (if Dr Bank)';
+                        correctCrDetails = 'Bank (if Cr Cash)';
+                        if (q.correct.drCash > 0) {
+                            correctDrDetails = 'Bank';
+                            correctCrDetails = 'Cash';
+                        } else {
+                            correctDrDetails = 'Cash';
+                            correctCrDetails = 'Bank';
+                        }
+                    }
+
                     cbFeedback.className = 'p-3 mt-4 rounded-lg font-semibold bg-red-200 incorrect-answer';
-                    cbFeedback.innerHTML = `❌ **Incorrect.** The correct Cash Book entries are:
-                        <br><strong>Dr Discount Allowed:</strong> $${q.correct.drDisc.toFixed(0)}
-                        <br><strong>Dr Cash/Bank:</strong> $${q.correct.drCB.toFixed(0)}
-                        <br><strong>Cr Discount Received:</strong> $${q.correct.crDisc.toFixed(0)}
-                        <br><strong>Cr Cash/Bank:</strong> $${q.correct.crCB.toFixed(0)}
-                        <br><strong>Contra:</strong> ${q.correct.isContra ? 'Yes (C)' : 'No'}
+                    cbFeedback.innerHTML = `❌ **Incorrect.** Please review your entry.
+                        <br><strong class="underline">CORRECT ENTRY:</strong>
+                        <br><strong>Debit Side:</strong> Details: ${correctDrDetails || 'N/A'} | Disc. Allowed: $${q.correct.drDisc.toFixed(0)} | Cash: $${q.correct.drCash.toFixed(0)} | Bank: $${q.correct.drBank.toFixed(0)} | Contra: ${q.correct.drContra ? 'Yes (C)' : 'No'}
+                        <br><strong>Credit Side:</strong> Details: ${correctCrDetails || 'N/A'} | Disc. Received: $${q.correct.crDisc.toFixed(0)} | Cash: $${q.correct.crCash.toFixed(0)} | Bank: $${q.correct.crBank.toFixed(0)} | Contra: ${q.correct.crContra ? 'Yes (C)' : 'No'}
                         <br><em>Tip: ${q.explanation}</em>`;
                 }
             }
@@ -499,7 +619,7 @@
 
 
             // ==========================================================
-            // --- 3. General Journal Exercise Logic (Unlimited, Restricted Questions) ---
+            // --- 3. General Journal Exercise Logic (Confirmed Previous Questions) ---
             // ==========================================================
 
             const jjQNumber = document.getElementById('jj-q-number');
@@ -556,21 +676,21 @@
                 // 5. Closing Entries (Transferring Nominal Accounts to Income Statement/T&P)
                 () => {
                     const amount = getRandomInt(1000, 8000);
-                    const account = Math.random() < 0.5 ? 'Rent Expense' : 'Sales Returns';
+                    // Use simplified name for the expense account in line with HKDSE syllabus
+                    const accountName = Math.random() < 0.5 ? 'Rent' : 'Sales Returns'; 
+                    const isExpense = accountName === 'Rent';
                     
-                    if (account === 'Rent Expense') {
-                         return {
-                            // Closing an expense (Dr balance) means Credit the expense
-                            text: `Closed the ${account} account by transferring its balance of $${amount} to the Income Statement.`,
-                            correct: { drAcc: ["Income Statement"], crAcc: [account, account.replace(/ /g, '')], amount: amount, narrative: `Being transfer of ${account} balance to Income Statement.` },
-                        };
-                    } else { 
-                         // Closing Sales Returns (Dr balance) means Credit Sales Returns
-                         return {
-                            text: `Closed the ${account} account (balance $${amount}) by transferring it to the Trading Account.`,
-                            correct: { drAcc: ["Trading Account"], crAcc: [account, account.replace(/ /g, '')], amount: amount, narrative: `Being transfer of ${account} balance to Trading Account.` },
-                        };
-                    }
+                    const drAcc = isExpense ? ["Income Statement"] : ["Trading Account"];
+                    
+                    // The credit account uses the simplified name
+                    const crAcc = [normalizeText(accountName)];
+                    
+                    const transferTo = isExpense ? "Income Statement" : "Trading Account";
+                    
+                    return {
+                        text: `Closed the ${accountName} account by transferring its balance of $${amount} to the ${transferTo}.`,
+                        correct: { drAcc: drAcc, crAcc: crAcc, amount: amount, narrative: `Being transfer of ${accountName} balance to ${transferTo}.` },
+                    };
                 },
                 // 6. Return of Non-Goods Asset Bought on Credit
                 () => {
@@ -637,8 +757,8 @@
                     jjFeedback.className = 'p-3 mt-4 rounded-lg font-semibold bg-red-200 incorrect-answer';
                     
                     let errorDetails = "";
-                    if (!debitAccMatch) errorDetails += `<strong>Debit Account:</strong> Expected: ${q.correct.drAcc.join(' or ')}. Got: ${jjDebitAcc.value}.<br>`;
-                    if (!creditAccMatch) errorDetails += `<strong>Credit Account:</strong> Expected: ${q.correct.crAcc.join(' or ')}. Got: ${jjCreditAcc.value}.<br>`;
+                    if (!debitAccMatch) errorDetails += `<strong>Debit Account:</strong> Expected: ${q.correct.drAcc[0]}. Got: ${jjDebitAcc.value}.<br>`;
+                    if (!creditAccMatch) errorDetails += `<strong>Credit Account:</strong> Expected: ${q.correct.crAcc[0]}. Got: ${jjCreditAcc.value}.<br>`;
                     if (!amountMatch) errorDetails += `<strong>Amount:</strong> Expected: $${q.correct.amount.toFixed(0)} (Dr and Cr). Got: $${userDebitAmt.toFixed(0)} Dr / $${userCreditAmt.toFixed(0)} Cr.`;
 
                     jjFeedback.innerHTML = `❌ **Incorrect.** Please review your entry.

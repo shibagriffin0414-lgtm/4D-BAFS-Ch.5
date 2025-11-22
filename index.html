@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashbook and General Journal Study Partner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc; /* Light background for a study feel */
+        }
+        /* Custom styles for the active tab indicator */
+        .tab-active {
+            border-color: #3b82f6; /* Blue border for active tab */
+            color: #1e40af; /* Darker blue text for active tab */
+            background-color: #eff6ff; /* Very light blue background */
+        }
+        /* Style for the content list items */
+        .summary-list li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+        .summary-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981; /* Green checkmark */
+            font-weight: 600;
+        }
+        .correct-answer { color: #10b981; }
+        .incorrect-answer { color: #ef4444; }
+        .input-box {
+            @apply p-2 border rounded-md w-full focus:ring-blue-500 focus:border-blue-500 text-sm;
+        }
+        .amount-input {
+            @apply p-2 border rounded-md w-full text-center;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden">
+        
+        <!-- Header -->
+        <header class="p-6 bg-blue-600 text-white shadow-lg">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-center tracking-tight">
+                Cashbook and General Journal Study Partner
+            </h1>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="flex flex-wrap justify-center border-b border-gray-200 p-4 bg-gray-50">
+            <button id="tab-link" class="tab-button text-sm sm:text-base px-3 py-2 sm:px-4 sm:py-2 font-medium text-gray-700 hover:text-blue-600 border-b-2 border-transparent transition duration-150 ease-in-out" data-target="external-link">
+                Shared Folder Access
+            </button>
+            <button id="tab-cashbook" class="tab-button text-sm sm:text-base px-3 py-2 sm:px-4 sm:py-2 font-medium text-gray-700 hover:text-blue-600 border-b-2 border-transparent transition duration-150 ease-in-out" data-target="cashbook-exercise">
+                3-Column Cash Book Exercise
+            </button>
+            <button id="tab-journal" class="tab-button text-sm sm:text-base px-3 py-2 sm:px-4 sm:py-2 font-medium text-gray-700 hover:text-blue-600 border-b-2 border-transparent transition duration-150 ease-in-out" data-target="journal-exercise">
+                General Journal Exercise
+            </button>
+            <button id="tab-summary" class="tab-button text-sm sm:text-base px-3 py-2 sm:px-4 sm:py-2 font-medium text-gray-700 hover:text-blue-600 border-b-2 border-transparent transition duration-150 ease-in-out" data-target="summary-points">
+                Important Summary Points
+            </button>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="p-6 sm:p-8">
+
+            <!-- 1. Shared Folder Access (External Link) -->
+            <section id="external-link" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Shared Revision Folder</h2>
+                <div class="p-6 bg-yellow-50 border border-yellow-200 rounded-xl space-y-4 text-center">
+                    <p class="text-lg text-gray-700">Click the link below to access the full shared revision materials for your BAFS preparation.</p>
+                    <a href="https://lschk-my.sharepoint.com/:f:/g/personal/s22324_lsc_hk/IgD2T3yLfw_NR7AQ6hV277-jARAnHUah-0QumLwiLaMp3DU?e=BfarRN" target="_blank" class="inline-block bg-yellow-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-yellow-700 transition duration-300 transform hover:scale-105">
+                        Go to Revision Files (Opens in new tab)
+                    </a>
+                </div>
+            </section>
+
+            <!-- 2. Cash Book Exercise - Interactive (UNLIMITED QUESTIONS & AMOUNT INPUT) -->
+            <section id="cashbook-exercise" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">HKDSE 3-Column Cash Book Practice</h2>
+                
+                <p class="text-gray-700 mb-6">
+                    Enter the **amounts** in the relevant columns on the Debit (Receipt) and Credit (Payment) sides. Only enter the amounts that go into the Cash Book (Cash, Bank, Discount Allowed/Received).
+                </p>
+
+                <div class="bg-blue-100 p-6 rounded-xl shadow-inner space-y-4">
+                    <h3 class="text-xl font-bold text-blue-800">Transaction <span id="cb-q-number">1</span></h3>
+                    <p id="cb-question-text" class="text-lg font-semibold text-gray-700 p-3 bg-white rounded-lg border border-blue-200 min-h-[50px] flex items-center">
+                        Click 'Next Transaction' to start.
+                    </p>
+
+                    <!-- Input Grid for Cash Book Row -->
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white border border-gray-300 rounded-lg text-sm">
+                            <thead>
+                                <tr class="bg-blue-200 font-bold text-gray-700">
+                                    <th class="px-2 py-2 text-center border-r" colspan="2">Debit (Receipts)</th>
+                                    <th class="px-2 py-2 text-center" colspan="2">Credit (Payments)</th>
+                                </tr>
+                                <tr class="bg-blue-50 font-medium text-gray-600">
+                                    <th class="px-2 py-2 border-r">Discount Allowed (Dr)</th>
+                                    <th class="px-2 py-2 border-r">Cash/Bank (Dr)</th>
+                                    <th class="px-2 py-2 border-r">Discount Received (Cr)</th>
+                                    <th class="px-2 py-2">Cash/Bank (Cr)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-t">
+                                    <td class="p-1 border-r">
+                                        <input type="number" id="cb-dr-disc-amt" class="amount-input" placeholder="0" min="0">
+                                    </td>
+                                    <td class="p-1 border-r">
+                                        <input type="number" id="cb-dr-cashbank-amt" class="amount-input" placeholder="0" min="0">
+                                    </td>
+                                    <td class="p-1 border-r">
+                                        <input type="number" id="cb-cr-disc-amt" class="amount-input" placeholder="0" min="0">
+                                    </td>
+                                    <td class="p-1">
+                                        <input type="number" id="cb-cr-cashbank-amt" class="amount-input" placeholder="0" min="0">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="flex items-center justify-center space-x-4 bg-white p-3 rounded-lg border">
+                        <label for="cb-contra" class="font-medium text-gray-600">Is this a Contra Entry (C)?</label>
+                        <input type="checkbox" id="cb-contra" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                    </div>
+
+                    <div id="cb-feedback" class="p-3 mt-4 rounded-lg font-semibold hidden"></div>
+
+                    <button id="cb-check-btn" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                        Check Answer
+                    </button>
+                    <button id="cb-next-btn" class="w-full bg-green-600 text-white py-2 rounded-lg font-semibold hover:bg-green-700 transition">
+                        Next Transaction
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. General Journal Exercise - Interactive (UNLIMITED QUESTIONS & AMOUNT INPUT) -->
+            <section id="journal-exercise" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">HKDSE General Journal Practice</h2>
+                
+                <p class="text-gray-700 mb-6">
+                    Enter the full double-entry accounts and the amount. Only transactions that MUST be recorded in the General Journal (according to the prescribed list) are included.
+                </p>
+
+                <div class="bg-purple-100 p-6 rounded-xl shadow-inner space-y-4">
+                    <h3 class="text-xl font-bold text-purple-800">Transaction <span id="jj-q-number">1</span></h3>
+                    <p id="jj-question-text" class="text-lg font-semibold text-gray-700 p-3 bg-white rounded-lg border border-purple-200 min-h-[50px] flex items-center">
+                        Click 'Next Transaction' to start.
+                    </p>
+
+                    <!-- Input Fields for Journal Entry -->
+                    <div class="bg-white p-4 rounded-lg border border-purple-300 space-y-3">
+                        <h4 class="font-bold text-gray-700 mb-2">Your Journal Entry:</h4>
+                        
+                        <!-- Debit Entry -->
+                        <div class="flex items-center space-x-2">
+                            <label class="font-medium text-gray-600 w-1/4">Debit Account:</label>
+                            <input type="text" id="jj-debit-acc" class="input-box w-1/2" placeholder="e.g., Machinery Account">
+                            <input type="number" id="jj-debit-amt" class="input-box w-1/4 text-center" placeholder="Amount (Dr)" min="1">
+                        </div>
+
+                        <!-- Credit Entry -->
+                        <div class="flex items-center space-x-2">
+                            <label class="font-medium text-gray-600 w-1/4">Credit Account:</label>
+                            <input type="text" id="jj-credit-acc" class="input-box w-1/2" placeholder="e.g., Supplier's Account (Tech Ltd.)">
+                            <input type="number" id="jj-credit-amt" class="input-box w-1/4 text-center" placeholder="Amount (Cr)" min="1">
+                        </div>
+                    </div>
+
+                    <div id="jj-feedback" class="p-3 mt-4 rounded-lg font-semibold hidden"></div>
+
+                    <button id="jj-check-btn" class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700 transition">
+                        Check Answer
+                    </button>
+                    <button id="jj-next-btn" class="w-full bg-green-600 text-white py-2 rounded-lg font-semibold hover:bg-green-700 transition">
+                        Next Transaction
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4. Important Summary Points (Content from Image) -->
+            <section id="summary-points" class="tab-content hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Three-Column Cash Book One-Page Summary</h2>
+                
+                <div class="space-y-8">
+                    
+                    <!-- Structure -->
+                    <div>
+                        <h3 class="text-xl font-bold text-blue-700 mb-3">1. Structure of Three-Column Cash Book</h3>
+                        <p class="ml-4 text-gray-700">
+                            <strong>Debit side:</strong> Date | Details | Folio | Discount Allowed | Cash | Bank<br>
+                            <strong>Credit side:</strong> Date | Details | Folio | Discount Received | Cash | Bank
+                        </p>
+                    </div>
+
+                    <!-- Cash Discount Rules -->
+                    <div>
+                        <h3 class="text-xl font-bold text-blue-700 mb-3">2. Cash Discount Rules (Very Important)</h3>
+                        <ul class="summary-list ml-4">
+                            <li class="text-gray-700">
+                                <strong>Discount Allowed (we give to customers):</strong> Debit side – Discount Allowed column is debited, and the Cash/Bank column is debited/credited with the reduced amount received/paid.
+                            </li>
+                            <li class="text-gray-700">
+                                <strong>Discount Received (suppliers give us):</strong> Credit side – Discount Received column is credited, and the Cash/Bank column is debited/credited with the reduced amount paid/received.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Contra Entries -->
+                    <div>
+                        <h3 class="text-xl font-bold text-blue-700 mb-3">3. Contra Entries ("C")</h3>
+                        <ul class="summary-list ml-4">
+                            <li class="text-gray-700">
+                                <strong>Cash deposited into bank:</strong> Credit Cash, Debit Bank (mark both sides "C").
+                            </li>
+                            <li class="text-gray-700">
+                                <strong>Cash withdrawn from bank for office use:</strong> Credit Bank, Debit Cash (mark both sides "C").
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Common Entries -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-blue-700 mb-3">4. Common Debit-Side Entries (Receipts)</h3>
+                            <ul class="summary-list ml-4">
+                                <li class="text-gray-700">Cash sales / Bank receipts</li>
+                                <li class="text-gray-700">Received cash/cheque from debtors (with or without discount allowed)</li>
+                                <li class="text-gray-700">Cash withdrawn from bank (contra)</li>
+                                <li class="text-gray-700">Bank loan received</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-blue-700 mb-3">5. Common Credit-Side Entries (Payments)</h3>
+                            <ul class="summary-list ml-4">
+                                <li class="text-gray-700">Cash purchases / Payments by cash or cheque</li>
+                                <li class="text-gray-700">Paid creditors (with or without discount received)</li>
+                                <li class="text-700">Cash deposited into bank (contra)</li>
+                                <li class="text-gray-700">Drawings, wages, expenses paid in cash</li>
+                                <li class="text-gray-700">Bank charges, dishonoured cheques</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Identification -->
+                    <div>
+                        <h3 class="text-xl font-bold text-blue-700 mb-3">6. General Journal Entries Summary (HKDSE Chapter 5)</h3>
+                        <p class="text-gray-700 mb-2">The General Journal is used for recording transactions that cannot be entered into any other book of prime entry, such as:</p>
+                        <ul class="summary-list ml-4">
+                            <li class="text-gray-700">Opening entries (to start a new set of books).</li>
+                            <li class="text-gray-700">Acquisition or Disposal of fixed assets (other than goods) on credit.</li>
+                            <li class="text-gray-700">Returns of fixed assets (other than goods).</li>
+                            <li class="text-gray-700">Drawings of assets other than money or goods.</li>
+                            <li class="text-gray-700">Non-money capital contributions (e.g., fixtures).</li>
+                            <li class="text-gray-700">Closing entries (transferring nominal balances to Income Statement/T&P).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Call to Action -->
+                    <div class="bg-green-100 border-l-4 border-green-500 p-6 rounded-lg text-center">
+                        <p class="text-lg font-bold text-green-800">Master these points by practicing with the interactive tools above!</p>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-button');
+            const contents = document.querySelectorAll('.tab-content');
+            let currentCBIndex = 0;
+            let currentJJIndex = 0;
+            
+            // --- General Tab Switching Logic ---
+            function switchTab(targetId) {
+                contents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+                tabs.forEach(tab => {
+                    tab.classList.remove('tab-active', 'border-blue-600');
+                    tab.classList.add('border-transparent');
+                });
+
+                const targetContent = document.getElementById(targetId);
+                const targetTab = document.querySelector(`.tab-button[data-target="${targetId}"]`);
+                
+                if (targetContent) {
+                    targetContent.classList.remove('hidden');
+                }
+                if (targetTab) {
+                    targetTab.classList.add('tab-active', 'border-blue-600');
+                    targetTab.classList.remove('border-transparent');
+                }
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    const targetId = e.currentTarget.getAttribute('data-target');
+                    if (targetId) {
+                        switchTab(targetId);
+                        // Initialize exercise when the tab is clicked
+                        if (targetId === 'cashbook-exercise' && currentCBIndex === 0) {
+                            initializeCashBookExercise();
+                        } else if (targetId === 'journal-exercise' && currentJJIndex === 0) {
+                            initializeJournalExercise();
+                        }
+                    }
+                });
+            });
+            
+            // --- Utility Functions ---
+            function normalizeText(text) {
+                // Highly flexible normalization for accounts: lower case, remove spaces and common punctuation (not just non-alpha)
+                return text.toLowerCase().trim().replace(/[\s\W_]+/g, ''); 
+            }
+            
+            function getRandomInt(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+
+            // --- GLOBAL QUESTION STATE ---
+            let currentCBQuestion = null;
+            let currentJJQuestion = null;
+
+
+            // =========================================================
+            // --- 2. Cash Book Exercise Logic (Unlimited Questions) ---
+            // =========================================================
+
+            const cbQNumber = document.getElementById('cb-q-number');
+            const cbQuestionText = document.getElementById('cb-question-text');
+            const cbDrDiscAmt = document.getElementById('cb-dr-disc-amt');
+            const cbDrCashBankAmt = document.getElementById('cb-dr-cashbank-amt');
+            const cbCrDiscAmt = document.getElementById('cb-cr-disc-amt');
+            const cbCrCashBankAmt = document.getElementById('cb-cr-cashbank-amt');
+            const cbContra = document.getElementById('cb-contra');
+            const cbFeedback = document.getElementById('cb-feedback');
+            const cbCheckBtn = document.getElementById('cb-check-btn');
+            const cbNextBtn = document.getElementById('cb-next-btn');
+
+
+            // Generators for unlimited, random Cash Book transactions (HKDSE syllabus)
+            const cbGenerators = [
+                // 1. Receipt with Discount Allowed (Debtor pays)
+                () => {
+                    const cash = getRandomInt(1000, 10000);
+                    const discount = getRandomInt(10, 500);
+                    const totalDebt = cash + discount;
+                    const type = Math.random() < 0.5 ? 'cheque' : 'cash';
+                    const colName = type === 'cheque' ? 'Bank' : 'Cash';
+                    return {
+                        text: `Received a ${type} of $${cash} from Debtor A in full settlement of a debt of $${totalDebt}.`,
+                        correct: { drDisc: discount, drCB: cash, crDisc: 0, crCB: 0, isContra: false, col: colName },
+                        explanation: `The entry is: Dr ${colName} $${cash} (Amount Received) and Dr Discount Allowed $${discount} (Loss). Cr Debtor A (Outside CB).`
+                    };
+                },
+                // 2. Payment with Discount Received (Creditor paid)
+                () => {
+                    const amountPaid = getRandomInt(1000, 10000);
+                    const discount = getRandomInt(10, 500);
+                    const totalDebt = amountPaid + discount;
+                    const type = Math.random() < 0.5 ? 'cheque' : 'cash';
+                    const colName = type === 'cheque' ? 'Bank' : 'Cash';
+                    return {
+                        text: `Paid Creditor B $${amountPaid} by ${type} in full settlement of a debt of $${totalDebt}.`,
+                        correct: { drDisc: 0, drCB: 0, crDisc: discount, crCB: amountPaid, isContra: false, col: colName },
+                        explanation: `The entry is: Cr ${colName} $${amountPaid} (Amount Paid) and Cr Discount Received $${discount} (Gain). Dr Creditor B (Outside CB).`
+                    };
+                },
+                // 3. Contra Entry (Deposit)
+                () => {
+                    const amount = getRandomInt(2000, 15000);
+                    return {
+                        text: `Deposited $${amount} cash on hand into the bank.`,
+                        correct: { drDisc: 0, drCB: amount, crDisc: 0, crCB: amount, isContra: true, col: 'Both (Cash/Bank)' },
+                        explanation: `Dr Bank $${amount}, Cr Cash $${amount}. Contra entry 'C' in Folio column on both sides.`
+                    };
+                },
+                // 4. Contra Entry (Withdrawal for Office Use)
+                () => {
+                    const amount = getRandomInt(500, 4000);
+                    return {
+                        text: `Withdrew $${amount} from the bank for office use.`,
+                        correct: { drDisc: 0, drCB: amount, crDisc: 0, crCB: amount, isContra: true, col: 'Both (Cash/Bank)' },
+                        explanation: `Dr Cash $${amount}, Cr Bank $${amount}. Contra entry 'C' in Folio column on both sides.`
+                    };
+                },
+                // 5. Cash Purchase / Sale (No Discount)
+                () => {
+                    const amount = getRandomInt(1000, 8000);
+                    const isSale = Math.random() < 0.5;
+                    const type = Math.random() < 0.5 ? 'cheque' : 'cash';
+                    const colName = type === 'cheque' ? 'Bank' : 'Cash';
+                    if (isSale) {
+                        return {
+                            text: `Made sales and received $${amount} by ${type}.`,
+                            correct: { drDisc: 0, drCB: amount, crDisc: 0, crCB: 0, isContra: false, col: colName },
+                            explanation: `Dr ${colName} $${amount}. Cr Sales (Outside CB).`
+                        };
+                    } else {
+                        return {
+                            text: `Paid $${amount} by ${type} for purchases of goods.`,
+                            correct: { drDisc: 0, drCB: 0, crDisc: 0, crCB: amount, isContra: false, col: colName },
+                            explanation: `Cr ${colName} $${amount}. Dr Purchases (Outside CB).`
+                        };
+                    }
+                },
+                // 6. Expense Paid by Cheque
+                () => {
+                    const amount = getRandomInt(100, 2000);
+                    const expense = Math.random() < 0.5 ? 'Rent' : 'Wages';
+                    return {
+                        text: `Paid ${expense} $${amount} by cheque.`,
+                        correct: { drDisc: 0, drCB: 0, crDisc: 0, crCB: amount, isContra: false, col: 'Bank' },
+                        explanation: `Cr Bank $${amount}. Dr ${expense} Expense (Outside CB).`
+                    };
+                }
+            ];
+
+            function renderCashBookQuestion() {
+                currentCBIndex++;
+                currentCBQuestion = cbGenerators[getRandomInt(0, cbGenerators.length - 1)]();
+                
+                cbQNumber.textContent = currentCBIndex;
+                cbQuestionText.textContent = currentCBQuestion.text;
+                cbFeedback.classList.add('hidden');
+                cbCheckBtn.classList.remove('hidden');
+                cbNextBtn.classList.add('hidden');
+                
+                // Reset inputs
+                cbDrDiscAmt.value = "";
+                cbDrCashBankAmt.value = "";
+                cbCrDiscAmt.value = "";
+                cbCrCashBankAmt.value = "";
+                cbContra.checked = false;
+
+                [cbDrDiscAmt, cbDrCashBankAmt, cbCrDiscAmt, cbCrCashBankAmt, cbContra].forEach(el => el.disabled = false);
+            }
+
+            function checkCashBookAnswer() {
+                if (!currentCBQuestion) return;
+
+                const q = currentCBQuestion;
+                
+                const userDrDisc = parseFloat(cbDrDiscAmt.value) || 0;
+                const userDrCB = parseFloat(cbDrCashBankAmt.value) || 0;
+                const userCrDisc = parseFloat(cbCrDiscAmt.value) || 0;
+                const userCrCB = parseFloat(cbCrCashBankAmt.value) || 0;
+                const userContra = cbContra.checked;
+                
+                const isCorrect = (
+                    Math.abs(userDrDisc - q.correct.drDisc) < 0.01 &&
+                    Math.abs(userDrCB - q.correct.drCB) < 0.01 &&
+                    Math.abs(userCrDisc - q.correct.crDisc) < 0.01 &&
+                    Math.abs(userCrCB - q.correct.crCB) < 0.01 &&
+                    userContra === q.correct.isContra
+                );
+
+                [cbDrDiscAmt, cbDrCashBankAmt, cbCrDiscAmt, cbCrCashBankAmt, cbContra].forEach(el => el.disabled = true);
+                cbCheckBtn.classList.add('hidden');
+                cbNextBtn.classList.remove('hidden');
+                cbFeedback.classList.remove('hidden');
+
+                if (isCorrect) {
+                    cbFeedback.className = 'p-3 mt-4 rounded-lg font-semibold bg-green-200 correct-answer';
+                    cbFeedback.innerHTML = "✅ **Correct!** Excellent job on the double-entry and amounts.";
+                } else {
+                    cbFeedback.className = 'p-3 mt-4 rounded-lg font-semibold bg-red-200 incorrect-answer';
+                    cbFeedback.innerHTML = `❌ **Incorrect.** The correct Cash Book entries are:
+                        <br><strong>Dr Discount Allowed:</strong> $${q.correct.drDisc.toFixed(0)}
+                        <br><strong>Dr Cash/Bank:</strong> $${q.correct.drCB.toFixed(0)}
+                        <br><strong>Cr Discount Received:</strong> $${q.correct.crDisc.toFixed(0)}
+                        <br><strong>Cr Cash/Bank:</strong> $${q.correct.crCB.toFixed(0)}
+                        <br><strong>Contra:</strong> ${q.correct.isContra ? 'Yes (C)' : 'No'}
+                        <br><em>Tip: ${q.explanation}</em>`;
+                }
+            }
+            
+            function initializeCashBookExercise() {
+                renderCashBookQuestion();
+            }
+            
+            cbCheckBtn.addEventListener('click', checkCashBookAnswer);
+            cbNextBtn.addEventListener('click', renderCashBookQuestion);
+
+
+            // ==========================================================
+            // --- 3. General Journal Exercise Logic (Unlimited, Restricted Questions) ---
+            // ==========================================================
+
+            const jjQNumber = document.getElementById('jj-q-number');
+            const jjQuestionText = document.getElementById('jj-question-text');
+            const jjDebitAcc = document.getElementById('jj-debit-acc');
+            const jjDebitAmt = document.getElementById('jj-debit-amt');
+            const jjCreditAcc = document.getElementById('jj-credit-acc');
+            const jjCreditAmt = document.getElementById('jj-credit-amt');
+            const jjFeedback = document.getElementById('jj-feedback');
+            const jjCheckBtn = document.getElementById('jj-check-btn');
+            const jjNextBtn = document.getElementById('jj-next-btn');
+
+
+            // Generators restricted to the user-specified HKDSE GJ transaction types (Chapter 5)
+            const jjGenerators = [
+                // 1. Opening Entries (Capital Contribution, Non-Money)
+                () => {
+                    const value = getRandomInt(10000, 50000);
+                    const asset = Math.random() < 0.5 ? 'Fixtures and Fittings' : 'Land and Buildings';
+                    return {
+                        text: `The owner started the business by contributing a personal ${asset} valued at $${value}. (Opening Entry)`,
+                        correct: { drAcc: [asset, asset.replace(/ /g, '')], crAcc: ["Capital"], amount: value, narrative: `Being introduction of ${asset} as capital.` },
+                    };
+                },
+                // 2. Acquisition of Non-Goods Asset on Credit
+                () => {
+                    const value = getRandomInt(5000, 20000);
+                    const asset = Math.random() < 0.5 ? 'Machinery' : 'Office Equipment';
+                    const supplier = Math.random() < 0.5 ? 'Tech Solutions Co.' : 'Machinery Inc.';
+                    return {
+                        text: `Purchased ${asset} on credit from ${supplier} for $${value}.`,
+                        correct: { drAcc: [asset, asset.replace(/ /g, '')], crAcc: [supplier, "Accounts Payable", "Creditor"], amount: value, narrative: `Being purchase of ${asset} on credit.` },
+                    };
+                },
+                // 3. Drawings of Non-Money/Non-Goods Assets (e.g., Goods or Non-cash Asset)
+                () => {
+                    const value = getRandomInt(100, 1000);
+                    // Goods taken by owner for personal use
+                    return {
+                        text: `The owner took goods (cost price $${value}) for personal use.`,
+                        correct: { drAcc: ["Drawings"], crAcc: ["Purchases"], amount: value, narrative: `Being goods taken by owner for personal use.` },
+                    };
+                },
+                // 4. Disposal of Non-Goods Asset on Credit (Simplified, excluding depreciation)
+                () => {
+                    const salePrice = getRandomInt(10000, 30000);
+                    const asset = 'Office Equipment';
+                    const buyer = Math.random() < 0.5 ? 'Mr. Lau' : 'Third Party Buyer';
+                    return {
+                        text: `Sold surplus ${asset} on credit to ${buyer} for $${salePrice}.`,
+                        correct: { drAcc: [buyer, "Accounts Receivable", "Debtor"], crAcc: [asset, asset.replace(/ /g, '')], amount: salePrice, narrative: `Being sale of surplus ${asset} on credit.` },
+                    };
+                },
+                // 5. Closing Entries (Transferring Nominal Accounts to Income Statement/T&P)
+                () => {
+                    const amount = getRandomInt(1000, 8000);
+                    const account = Math.random() < 0.5 ? 'Rent Expense' : 'Sales Returns';
+                    
+                    if (account === 'Rent Expense') {
+                         return {
+                            // Closing an expense (Dr balance) means Credit the expense
+                            text: `Closed the ${account} account by transferring its balance of $${amount} to the Income Statement.`,
+                            correct: { drAcc: ["Income Statement"], crAcc: [account, account.replace(/ /g, '')], amount: amount, narrative: `Being transfer of ${account} balance to Income Statement.` },
+                        };
+                    } else { 
+                         // Closing Sales Returns (Dr balance) means Credit Sales Returns
+                         return {
+                            text: `Closed the ${account} account (balance $${amount}) by transferring it to the Trading Account.`,
+                            correct: { drAcc: ["Trading Account"], crAcc: [account, account.replace(/ /g, '')], amount: amount, narrative: `Being transfer of ${account} balance to Trading Account.` },
+                        };
+                    }
+                },
+                // 6. Return of Non-Goods Asset Bought on Credit
+                () => {
+                    const value = getRandomInt(500, 5000);
+                    const asset = 'Office Chair';
+                    const supplier = 'Furniture World';
+                    return {
+                        text: `Returned faulty ${asset} bought on credit from ${supplier}, valued at $${value}.`,
+                        correct: { drAcc: [supplier, "Accounts Payable", "Creditor"], crAcc: [asset, asset.replace(/ /g, '')], amount: value, narrative: `Being return of faulty ${asset} to supplier.` },
+                    };
+                },
+            ];
+
+            function renderJournalQuestion() {
+                currentJJIndex++;
+                currentJJQuestion = jjGenerators[getRandomInt(0, jjGenerators.length - 1)]();
+                
+                jjQNumber.textContent = currentJJIndex;
+                jjQuestionText.textContent = currentJJQuestion.text;
+                jjFeedback.classList.add('hidden');
+                jjCheckBtn.classList.remove('hidden');
+                jjNextBtn.classList.add('hidden');
+                
+                // Reset inputs
+                jjDebitAcc.value = "";
+                jjDebitAmt.value = "";
+                jjCreditAcc.value = "";
+                jjCreditAmt.value = "";
+
+                [jjDebitAcc, jjDebitAmt, jjCreditAcc, jjCreditAmt].forEach(el => el.disabled = false);
+            }
+
+            function checkJournalAnswer() {
+                if (!currentJJQuestion) return;
+                
+                const q = currentJJQuestion;
+                
+                const userDebitAcc = normalizeText(jjDebitAcc.value);
+                const userCreditAcc = normalizeText(jjCreditAcc.value);
+                const userDebitAmt = parseFloat(jjDebitAmt.value) || 0;
+                const userCreditAmt = parseFloat(jjCreditAmt.value) || 0;
+
+                // Check if user account answer is in the list of correct/acceptable answers
+                // Use normalizeText for robust matching
+                const debitAccMatch = q.correct.drAcc.some(acc => normalizeText(acc) === userDebitAcc);
+                const creditAccMatch = q.correct.crAcc.some(acc => normalizeText(acc) === userCreditAcc);
+                
+                // Check if amounts match
+                const amountMatch = Math.abs(userDebitAmt - q.correct.amount) < 0.01 && 
+                                    Math.abs(userCreditAmt - q.correct.amount) < 0.01 && 
+                                    userDebitAmt === userCreditAmt;
+
+
+                [jjDebitAcc, jjDebitAmt, jjCreditAcc, jjCreditAmt].forEach(el => el.disabled = true);
+                jjFeedback.classList.remove('hidden');
+                jjCheckBtn.classList.add('hidden');
+                jjNextBtn.classList.remove('hidden');
+
+                if (debitAccMatch && creditAccMatch && amountMatch) {
+                    jjFeedback.className = 'p-3 mt-4 rounded-lg font-semibold bg-green-200 correct-answer';
+                    jjFeedback.innerHTML = `✅ **Correct!** The accounts and amount ($${q.correct.amount.toFixed(0)}) are correct. 
+                        <br><em>Narrative Hint: ${q.correct.narrative}</em>`;
+                } else {
+                    jjFeedback.className = 'p-3 mt-4 rounded-lg font-semibold bg-red-200 incorrect-answer';
+                    
+                    let errorDetails = "";
+                    if (!debitAccMatch) errorDetails += `<strong>Debit Account:</strong> Expected: ${q.correct.drAcc.join(' or ')}. Got: ${jjDebitAcc.value}.<br>`;
+                    if (!creditAccMatch) errorDetails += `<strong>Credit Account:</strong> Expected: ${q.correct.crAcc.join(' or ')}. Got: ${jjCreditAcc.value}.<br>`;
+                    if (!amountMatch) errorDetails += `<strong>Amount:</strong> Expected: $${q.correct.amount.toFixed(0)} (Dr and Cr). Got: $${userDebitAmt.toFixed(0)} Dr / $${userCreditAmt.toFixed(0)} Cr.`;
+
+                    jjFeedback.innerHTML = `❌ **Incorrect.** Please review your entry.
+                        <br>The correct entry is:
+                        <br>Dr: ${q.correct.drAcc[0]} | Cr: ${q.correct.crAcc[0]} | Amount: $${q.correct.amount.toFixed(0)}
+                        <br>
+                        <br>${errorDetails}`;
+                }
+            }
+            
+            function initializeJournalExercise() {
+                renderJournalQuestion();
+            }
+            
+            jjCheckBtn.addEventListener('click', checkJournalAnswer);
+            jjNextBtn.addEventListener('click', renderJournalQuestion);
+
+
+            // --- Initialization ---
+            // Show the 'Summary Points' tab by default
+            switchTab('summary-points');
+        });
+    </script>
+</body>
+</html>
